@@ -1,0 +1,16 @@
+# Project-level .gitignore
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+*.pem
+__pycache__/
+*.py[cod]
+venv/
+env/
+.vscode/
+.idea/
+.DS_Store
+*.log
