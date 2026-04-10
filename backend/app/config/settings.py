@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = os.getenv("LOG_LEVEL", "INFO")
 
     # LLM config
-    MODEL_NAME: str = "gemini-2.0-flash"
+    MODEL_NAME: str = "gemini-2.5-flash"
     MAX_TOKENS: int = 4096
     TEMPERATURE: float = 0.7
 

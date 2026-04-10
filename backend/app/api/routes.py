@@ -8,6 +8,7 @@ from fastapi import APIRouter, HTTPException
 
 from app.models.schemas import GenerateRequest, GenerateResponse, HealthResponse
 from app.orchestrator.agent_flow import AgentOrchestrator
+from app.services.gemini_service import GeminiRateLimitError
 
 logger = logging.getLogger(__name__)
 
@@ -65,6 +66,9 @@ async def generate(request: GenerateRequest):
         )  # Log first 500 chars of code
         return response
 
+    except GeminiRateLimitError as e:
+        logger.error(f"Rate limit during generation: {str(e)}")
+        raise HTTPException(status_code=429, detail=str(e))
     except Exception as e:
         logger.error(f"Error during generation: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Generation failed: {str(e)}")

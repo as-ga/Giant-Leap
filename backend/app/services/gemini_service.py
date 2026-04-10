@@ -16,6 +16,10 @@ RETRY_DELAY = 2  # seconds
 BACKOFF_MULTIPLIER = 2
 
 
+class GeminiRateLimitError(Exception):
+    """Raised when Gemini API rate limit is exceeded after retries."""
+
+
 class GeminiService:
     """Service for interacting with Google's Gemini API."""
 
@@ -89,7 +93,7 @@ class GeminiService:
                         logger.error(
                             f"Rate limit exceeded after {MAX_RETRIES + 1} attempts"
                         )
-                        raise Exception(
+                        raise GeminiRateLimitError(
                             "API rate limit exceeded. Please try again in a few minutes."
                         ) from e
                 else:
@@ -157,7 +161,7 @@ class GeminiService:
                         logger.error(
                             f"Rate limit exceeded after {MAX_RETRIES + 1} attempts"
                         )
-                        raise Exception(
+                        raise GeminiRateLimitError(
                             "API rate limit exceeded. Please try again in a few minutes."
                         ) from e
                 else:
